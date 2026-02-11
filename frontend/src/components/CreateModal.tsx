@@ -45,25 +45,69 @@ const CreateModal = ({
         {/* title */}
         <div className="flex flex-col gap-[6px]">
           <span className="text-xs text-slate-500">Title</span>
-          <input onChange={onTitle} value={inTitle} type="text" />
+          <input
+            className="
+    w-full rounded-lg border border-zinc-300 bg-white px-4 py-2
+    text-sm text-zinc-900 placeholder-zinc-400
+    shadow-sm transition
+    focus:border-green-400 focus:outline-none focus:ring-2 focus:ring-green-100
+    hover:border-zinc-400
+  "
+            onChange={onTitle}
+            value={inTitle}
+            type="text"
+          />
         </div>
 
         {/* Description */}
         <div className="flex flex-col gap-[6px]">
           <span className="text-xs text-slate-500">Description</span>
-          <input onChange={onDescription} value={inDescription} type="text" />
+          <input
+            className="
+    w-full rounded-lg border border-zinc-300 bg-white px-4 py-2
+    text-sm text-zinc-900 placeholder-zinc-400
+    shadow-sm transition
+    focus:border-green-400 focus:outline-none focus:ring-2 focus:ring-green-100
+    hover:border-zinc-400
+  "
+            onChange={onDescription}
+            value={inDescription}
+            type="text"
+          />
         </div>
 
         {/* Tags */}
         <div className="flex flex-col gap-[6px]">
           <span className="text-xs text-slate-500">Tags</span>
-          <input onChange={onTags} value={inTags} type="text" />
+          <input
+            className="
+    w-full rounded-lg border border-zinc-300 bg-white px-4 py-2
+    text-sm text-zinc-900 placeholder-zinc-400
+    shadow-sm transition
+    focus:border-green-400 focus:outline-none focus:ring-2 focus:ring-green-100
+    hover:border-zinc-400
+  "
+            onChange={onTags}
+            value={inTags}
+            type="text"
+          />
         </div>
 
         {/* Deadline */}
         <div className="flex flex-col gap-[6px]">
           <span className="text-xs text-slate-500">Deadline</span>
-          <input onChange={onDeadline} value={inDeadline} type="date" />
+          <input
+            className="
+    w-full rounded-lg border border-zinc-300 bg-white px-4 py-2
+    text-sm text-zinc-900 placeholder-zinc-400
+    shadow-sm transition
+    focus:border-green-400 focus:outline-none focus:ring-2 focus:ring-green-100
+    hover:border-zinc-400
+  "
+            onChange={onDeadline}
+            value={inDeadline}
+            type="date"
+          />
         </div>
 
         {/* CLOSE */}

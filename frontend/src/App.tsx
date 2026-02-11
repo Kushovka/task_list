@@ -25,7 +25,7 @@ const App = () => {
 
   const handleCreateTask = async () => {
     try {
-      await axios.post("http://localhost:8001/task", {
+      await axios.post("http://localhost:8001/tasks/", {
         title: inputTitle,
         description: inputDescription,
         tags: inputTags
@@ -34,6 +34,9 @@ const App = () => {
           .filter(Boolean),
         deadline: inputDeadline,
       });
+
+      const res = await axios.get("http://localhost:8001/tasks/");
+      setTasks(res.data);
 
       setInputTitle("");
       setInputDescription("");
@@ -45,24 +48,44 @@ const App = () => {
   useEffect(() => {
     const getTasks = async () => {
       try {
-        const res = await axios.get("http://localhost:8001/task");
+        const res = await axios.get("http://localhost:8001/tasks/");
         setTasks(res.data);
       } catch (err) {}
     };
     getTasks();
   }, []);
 
+  const handleComplete = async (id: number) => {
+    try {
+      await axios.patch(`http://localhost:8001/tasks/${id}/complete`);
+      const res = await axios.get("http://localhost:8001/tasks/");
+      setTasks(res.data);
+    } catch (err) {}
+  };
+
+  const handleDelete = async (id: number) => {
+    try {
+      await axios.delete(`http://localhost:8001/tasks/${id}`);
+      const res = await axios.get("http://localhost:8001/tasks/");
+      setTasks(res.data);
+    } catch (err) {}
+  };
+
   return (
     <main className="px-10 py-10">
+      <div className="text-center text-[40px] pb-[20px]">TASK LIST</div>
       <div className="grid grid-cols-4 gap-5">
         {tasks.map((task) => (
           <div key={task.id}>
             <TaskCard
               title={task.title}
+              id={task.id}
               description={task.description}
               tags={task.tags}
               deadline={task.deadline}
               status={task.status}
+              handleComplete={handleComplete}
+              handleDelete={handleDelete}
             />
           </div>
         ))}
